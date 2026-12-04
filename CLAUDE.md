@@ -20,6 +20,7 @@ When the user requests a task, do not start immediately. Follow this sequence:
 - Camping community site **모닥불 (Modakbul)**, a working name. The plan is `references/camping-community/planning.md`.
 - React 19 + Vite 8 (JavaScript) app, using npm, MUI, and `react-router-dom` (`HashRouter`).
 - **Design draft**: there is no backend. Login, signup, posting, likes, and bookmarks are UI only, backed by dummy data in `src/data/`. Supabase is planned for later.
+- Images are free Unsplash photos listed in `src/data/photos.js` (with author credits) and loaded from `images.unsplash.com` by `src/components/Photo.jsx`. If a photo fails to load, it falls back to the SVG illustration in `SceneImage.jsx`. Credit new photos with `PhotoCredit` and in `README.md`.
 - Entry point: `src/main.jsx` wraps `App` in MUI `ThemeProvider`, `CssBaseline`, and `HashRouter`. Shared theme: `src/theme.js`. Routes: `src/App.jsx`.
 - No test setup exists yet.
 

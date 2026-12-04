@@ -5,6 +5,7 @@ import Link from '@mui/material/Link'
 import Typography from '@mui/material/Typography'
 import BrandLogo from './BrandLogo.jsx'
 import { categories } from '../data/categories.js'
+import { unsplashHome } from '../data/photos.js'
 
 function SiteFooter() {
   return (
@@ -16,7 +17,11 @@ function SiteFooter() {
             캠핑장 후기, 장비 이야기, 캠핑 요리를 나누는 모닥불 같은 커뮤니티예요.
           </Typography>
           <Typography variant="caption" color="text.secondary" component="p" sx={{ mt: 2 }}>
-            디자인 초안 · 모든 글과 회원은 예시 데이터예요. 풍경 그림은 직접 그린 일러스트예요.
+            디자인 초안 · 모든 글과 회원은 예시 데이터예요. 사진은{' '}
+            <Link href={unsplashHome} target="_blank" rel="noopener noreferrer" color="inherit" underline="always">
+              Unsplash
+            </Link>{' '}
+            작가들의 작품이에요(Unsplash License).
           </Typography>
         </Box>
         <Box component="nav" aria-label="바닥글 카테고리">

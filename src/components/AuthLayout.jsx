@@ -6,7 +6,8 @@ import Alert from '@mui/material/Alert'
 import Link from '@mui/material/Link'
 import { alpha } from '@mui/material/styles'
 import BrandLogo from './BrandLogo.jsx'
-import SceneImage from './SceneImage.jsx'
+import Photo from './Photo.jsx'
+import PhotoCredit from './PhotoCredit.jsx'
 import { serifFont } from '../theme.js'
 
 // 로그인·회원가입 화면. 데스크톱은 왼쪽 그림 + 오른쪽 카드, 모바일은 카드 하나.
@@ -14,7 +15,7 @@ function AuthLayout({ title, subtitle, children }) {
   return (
     <Box component="main" sx={{ minHeight: '100svh', display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: '1fr 1fr' }, bgcolor: 'background.default' }}>
       <Box sx={{ position: 'relative', display: { xs: 'none', md: 'block' }, overflow: 'hidden' }}>
-        <SceneImage scene="night" ratio="auto" anchor="bottom" sx={{ position: 'absolute', inset: 0, height: '100%' }} />
+        <Photo name="nightForest" ratio="auto" eager sizes="50vw" widths={[800, 1200, 1600]} sx={{ position: 'absolute', inset: 0, height: '100%' }} />
         <Box
           sx={{
             position: 'absolute',
@@ -33,6 +34,7 @@ function AuthLayout({ title, subtitle, children }) {
             오늘의 캠핑을 이야기해요
           </Typography>
         </Box>
+        <PhotoCredit name="nightForest" overlay sx={{ top: 16, bottom: 'auto' }} />
       </Box>
 
       <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', px: 2, py: 6 }}>

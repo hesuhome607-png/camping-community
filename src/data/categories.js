@@ -20,9 +20,9 @@ export const popularTags = ['오토캠핑', '숲', '겨울캠핑', '차박', '�
 
 // 홈 히어로 아래 캠핑 스타일 3갈래
 export const campingStyles = [
-  { tag: '오토캠핑', title: '오토캠핑', description: '차에 가득 싣고 넉넉하게', scene: 'meadow' },
-  { tag: '백패킹', title: '백패킹', description: '배낭 하나로 산 위에서', scene: 'mountain' },
-  { tag: '차박', title: '차박', description: '트렁크를 열면 바로 바다', scene: 'sea' },
+  { tag: '오토캠핑', title: '오토캠핑', description: '차에 가득 싣고 넉넉하게', photo: 'meadow' },
+  { tag: '백패킹', title: '백패킹', description: '배낭 하나로 산 위에서', photo: 'ridge' },
+  { tag: '차박', title: '차박', description: '트렁크를 열면 바로 바다', photo: 'vanSunset' },
 ]
 
 export const sortOptions = [

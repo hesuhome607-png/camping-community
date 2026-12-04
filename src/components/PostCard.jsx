@@ -5,7 +5,7 @@ import Typography from '@mui/material/Typography'
 import PlaceRoundedIcon from '@mui/icons-material/PlaceRounded'
 import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded'
 import ChatBubbleOutlineRoundedIcon from '@mui/icons-material/ChatBubbleOutlineRounded'
-import SceneImage from './SceneImage.jsx'
+import Photo from './Photo.jsx'
 import BookmarkButton from './BookmarkButton.jsx'
 import UserAvatar from './UserAvatar.jsx'
 import CategoryIcon from './CategoryIcon.jsx'
@@ -35,7 +35,7 @@ function PostCard({ post, saved = false, showCategory = true }) {
     >
       <Box sx={{ position: 'relative', overflow: 'hidden' }}>
         {cover ? (
-          <SceneImage className="cover" scene={cover.scene} alt={cover.alt} sx={{ transition: 'transform 0.6s' }} />
+          <Photo className="cover" name={cover.photo} alt={cover.alt} sizes="(min-width: 900px) 300px, (min-width: 600px) 50vw, 100vw" widths={[400, 600, 800]} sx={{ transition: 'transform 0.6s' }} />
         ) : (
           <Box
             sx={{

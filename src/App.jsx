@@ -19,8 +19,9 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/posts" element={<PostListPage />} />
         <Route path="/posts/:id" element={<PostDetailPage />} />
-        <Route path="/posts/:id/edit" element={<RequireAuth><PostEditorPage /></RequireAuth>} />
-        <Route path="/write" element={<RequireAuth><PostEditorPage /></RequireAuth>} />
+        {/* 글쓰기와 수정이 같은 컴포넌트를 쓰므로 key로 나눠서 이전 입력값이 남지 않게 한다. */}
+        <Route path="/posts/:id/edit" element={<RequireAuth key="edit"><PostEditorPage /></RequireAuth>} />
+        <Route path="/write" element={<RequireAuth key="write"><PostEditorPage /></RequireAuth>} />
         <Route path="/users/:nickname" element={<ProfilePage />} />
         <Route path="/me" element={<RequireAuth><MyPage /></RequireAuth>} />
         <Route path="/me/edit" element={<RequireAuth><ProfileEditPage /></RequireAuth>} />

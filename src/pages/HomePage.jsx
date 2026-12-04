@@ -6,7 +6,8 @@ import Typography from '@mui/material/Typography'
 import { alpha } from '@mui/material/styles'
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded'
 import EditRoundedIcon from '@mui/icons-material/EditRounded'
-import SceneImage from '../components/SceneImage.jsx'
+import Photo from '../components/Photo.jsx'
+import PhotoCredit from '../components/PhotoCredit.jsx'
 import Reveal from '../components/Reveal.jsx'
 import SectionHeader from '../components/SectionHeader.jsx'
 import PostCard from '../components/PostCard.jsx'
@@ -29,11 +30,12 @@ function HomePage() {
     <>
       {/* 히어로 */}
       <Box component="section" aria-labelledby="hero-title" sx={{ position: 'relative', overflow: 'hidden', minHeight: { xs: 460, md: 560 }, display: 'flex', alignItems: 'flex-end' }}>
-        <SceneImage scene="hero" ratio="auto" anchor="bottom" sx={{ position: 'absolute', inset: 0, height: '100%' }} />
+        <Photo name="hero" ratio="auto" eager widths={[800, 1200, 1600, 2400]} sx={{ position: 'absolute', inset: 0, height: '100%' }} />
         <Box
           aria-hidden
-          sx={{ position: 'absolute', inset: 0, background: (t) => `linear-gradient(to top, ${alpha(t.palette.common.black, 0.62)} 10%, ${alpha(t.palette.common.black, 0.1)} 70%)` }}
+          sx={{ position: 'absolute', inset: 0, background: (t) => `linear-gradient(90deg, ${alpha(t.palette.common.black, 0.55)} 0%, ${alpha(t.palette.common.black, 0.15)} 60%, transparent 100%), linear-gradient(to top, ${alpha(t.palette.common.black, 0.6)} 5%, transparent 55%)` }}
         />
+        <PhotoCredit name="hero" overlay sx={{ top: 16, bottom: 'auto', right: 16 }} />
         <Container sx={{ position: 'relative', pb: { xs: 6, md: 10 }, color: 'common.white' }}>
           <Box sx={{ maxWidth: 560, animation: `${fadeUp} 0.8s ${easeOutQuart} both` }}>
             <Typography variant="overline" component="p" sx={{ opacity: 0.85 }}>
@@ -88,7 +90,7 @@ function HomePage() {
                     '&:focus-visible': { outline: 3, outlineColor: 'primary.main', outlineStyle: 'solid' },
                   }}
                 >
-                  <SceneImage className="scene" scene={style.scene} ratio="16 / 10" sx={{ transition: 'transform 0.6s' }} />
+                  <Photo className="scene" name={style.photo} ratio="16 / 10" sizes="(min-width: 600px) 33vw, 100vw" widths={[400, 600, 800]} sx={{ transition: 'transform 0.6s' }} />
                   <Box sx={{ position: 'absolute', inset: 0, p: 2.5, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', background: (t) => `linear-gradient(to top, ${alpha(t.palette.common.black, 0.55)}, transparent 65%)` }}>
                     <Typography sx={{ fontFamily: serifFont, fontWeight: 700, fontSize: '1.375rem' }}>{style.title}</Typography>
                     <Typography variant="body2" sx={{ opacity: 0.9, display: 'flex', alignItems: 'center', gap: 0.5 }}>

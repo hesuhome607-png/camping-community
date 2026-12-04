@@ -20,6 +20,7 @@
 - 캠핑 커뮤니티 사이트 **모닥불 (Modakbul)**(가칭)입니다. 기획안은 `references/camping-community/planning.md`입니다.
 - React 19 + Vite 8(JavaScript) 앱이며 npm, MUI, `react-router-dom`(`HashRouter`)을 사용합니다.
 - **디자인 초안**: 백엔드가 없습니다. 로그인, 회원가입, 글쓰기, 좋아요, 저장은 UI만 있고 `src/data/`의 더미 데이터로 동작합니다. Supabase는 나중에 붙일 예정입니다.
+- 이미지는 `src/data/photos.js`에 정리한 Unsplash 무료 사진(작가 정보 포함)이며, `src/components/Photo.jsx`가 `images.unsplash.com`에서 불러옵니다. 사진을 불러오지 못하면 `SceneImage.jsx`의 SVG 일러스트로 대신 보여 줍니다. 새 사진을 쓰면 `PhotoCredit`과 `README.md`에 출처를 표기합니다.
 - 진입점: `src/main.jsx`가 `App`을 MUI `ThemeProvider`, `CssBaseline`, `HashRouter`로 감쌉니다. 공통 테마: `src/theme.js`. 라우트: `src/App.jsx`.
 - 테스트 환경은 아직 없습니다.
 

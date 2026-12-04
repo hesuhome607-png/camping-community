@@ -3,7 +3,7 @@ import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
 import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded'
-import SceneImage from './SceneImage.jsx'
+import Photo from './Photo.jsx'
 import { categoryMap } from '../data/categories.js'
 import { userMap } from '../data/users.js'
 import { formatCount, timeAgo } from '../utils/format.js'
@@ -72,7 +72,7 @@ function PostListItem({ post, showCategory = true, dense }) {
       </Box>
 
       {cover && !dense && (
-        <SceneImage scene={cover.scene} ratio="1 / 1" radius="12px" sx={{ width: { xs: 64, sm: 80 }, flexShrink: 0 }} />
+        <Photo name={cover.photo} alt={cover.alt} ratio="1 / 1" radius="12px" sizes="80px" widths={[160, 240]} sx={{ width: { xs: 64, sm: 80 }, flexShrink: 0 }} />
       )}
 
       <Box

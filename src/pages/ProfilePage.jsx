@@ -26,7 +26,7 @@ function ProfilePage() {
       <EmptyState
         title="찾을 수 없는 캠퍼예요"
         description="닉네임이 바뀌었거나 없는 회원이에요."
-        scene="mountain"
+        photo="ridge"
         action={
           <Button component={RouterLink} to="/" variant="contained">
             홈으로

@@ -8,12 +8,12 @@ import AddPhotoAlternateOutlinedIcon from '@mui/icons-material/AddPhotoAlternate
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded'
 import ChevronLeftRoundedIcon from '@mui/icons-material/ChevronLeftRounded'
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded'
-import SceneImage from './SceneImage.jsx'
+import Photo from './Photo.jsx'
 
 const MAX = 5
 
 // 사진 미리보기, 순서 변경, 삭제. 초안이라 브라우저 안에서만 보여 주고 업로드하지 않는다.
-// images: [{ id, url?, scene?, alt }]
+// images: [{ id, url?, photo?, alt }]
 function ImageUploader({ images, onChange }) {
   const inputRef = useRef(null)
   const urlsRef = useRef([])
@@ -52,7 +52,7 @@ function ImageUploader({ images, onChange }) {
             {img.url ? (
               <Box component="img" src={img.url} alt={img.alt} sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
             ) : (
-              <SceneImage scene={img.scene} alt={img.alt} ratio="1 / 1" />
+              <Photo name={img.photo} alt={img.alt} ratio="1 / 1" sizes="140px" widths={[200, 300]} />
             )}
             {i === 0 && (
               <Typography variant="caption" sx={{ position: 'absolute', left: 6, top: 6, px: 0.75, borderRadius: 999, fontWeight: 700, bgcolor: 'secondary.main', color: 'secondary.contrastText' }}>
