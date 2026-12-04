@@ -12,9 +12,8 @@ import Reveal from '../components/Reveal.jsx'
 import SectionHeader from '../components/SectionHeader.jsx'
 import PostCard from '../components/PostCard.jsx'
 import PostListItem from '../components/PostListItem.jsx'
-import TagChips from '../components/TagChips.jsx'
-import CategoryIcon from '../components/CategoryIcon.jsx'
-import { campingStyles, categories, popularTags } from '../data/categories.js'
+import CategoryShowcase from '../components/CategoryShowcase.jsx'
+import { campingStyles } from '../data/categories.js'
 import { queryPosts } from '../utils/posts.js'
 import { fadeUp } from '../animations.js'
 import { easeOutQuart, serifFont } from '../theme.js'
@@ -103,54 +102,9 @@ function HomePage() {
           </Box>
         </Box>
 
-        {/* 카테고리 바로가기 */}
-        <Box component="section" aria-labelledby="categories-title" sx={{ mt: sectionGap }}>
-          <Reveal>
-            <SectionHeader eyebrow="CATEGORY" title="어떤 이야기가 궁금하세요?" id="categories-title" />
-          </Reveal>
-          <Box component="ul" sx={{ m: 0, p: 0, listStyle: 'none', display: 'grid', gap: 1.5, gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', sm: 'repeat(3, minmax(0, 1fr))', md: 'repeat(6, minmax(0, 1fr))' } }}>
-            {categories.map((c, i) => (
-              <Reveal component="li" key={c.slug} delay={i * 0.05}>
-                <Box
-                  component={RouterLink}
-                  to={`/posts?category=${c.slug}`}
-                  sx={{
-                    height: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: 1.5,
-                    p: 2.5,
-                    borderRadius: '16px',
-                    border: 1,
-                    borderColor: 'divider',
-                    bgcolor: 'background.paper',
-                    color: 'text.primary',
-                    textDecoration: 'none',
-                    transition: 'border-color 0.2s, background-color 0.2s',
-                    '&:hover, &:focus-visible': { borderColor: 'primary.main', bgcolor: 'primary.light' },
-                    '&:focus-visible': { outline: 'none' },
-                  }}
-                >
-                  <Box sx={{ width: 44, height: 44, borderRadius: '50%', display: 'grid', placeItems: 'center', bgcolor: 'sand.main', color: 'primary.main' }}>
-                    <CategoryIcon slug={c.slug} />
-                  </Box>
-                  <Box>
-                    <Typography sx={{ fontWeight: 700 }}>{c.label}</Typography>
-                    <Typography variant="caption" color="text.secondary">
-                      {c.description}
-                    </Typography>
-                  </Box>
-                </Box>
-              </Reveal>
-            ))}
-          </Box>
-
-          <Reveal sx={{ mt: 4, display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}>
-            <Typography variant="body2" sx={{ fontWeight: 700, flexShrink: 0 }}>
-              인기 태그
-            </Typography>
-            <TagChips tags={popularTags} linkable size="medium" />
-          </Reveal>
+        {/* 카테고리 */}
+        <Box sx={{ mt: sectionGap }}>
+          <CategoryShowcase />
         </Box>
 
         {/* 최신 후기 */}
